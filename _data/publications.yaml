@@ -1,5 +1,14 @@
 papers:
 
+  - title: "FedGD: Group-Debiased Federated Learning for Personalized Reward Modeling"
+    authors: "Seongyoon Kim, Boryeong Cho, <b>Jihwan Oh</b>, Seokhyun Chung<span class='marker'>&dagger;</span>, Se-Young Yun<span class='marker'>&dagger;</span>"
+    venue: "KDD 2027"
+    selected: "y"
+    paper_pdf:
+    arxiv:
+    website:
+    code:
+    
   - title: "MERIT Feedback Elicits Better Bargaining in LLM Negotiators"
     authors: "<b>Jihwan Oh</b>, Murad Aghazada, Yooju Shin, Se-Young Yun<span class='marker'>&dagger;</span>, Taehyeon Kim<span class='marker'>&dagger;</span>"
     venue: "ACL 2026"
