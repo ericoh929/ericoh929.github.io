@@ -1,158 +1,190 @@
 ---
 layout: default
 ---
+{%- assign me = site.data.main_info -%}
+{%- assign papers = site.data.publications.papers -%}
+{%- assign years = papers | map: "year" | sort -%}
+{%- assign y0 = years | first -%}
+{%- assign y1 = years | last -%}
+{%- assign year_count = y1 | minus: y0 | plus: 1 -%}
 
-<style>
-  .marker {
-    font-family: 'Times New Roman', Georgia, serif;
-  }
-</style>
+<!-- ========== Intro ========== -->
+<header class="intro" id="top">
+  <div class="intro-text">
+    <h1>{{ me.name }}</h1>
+    <p class="role">
+      {{ me.role }} at <a href="{{ me.affiliation_url }}">{{ me.affiliation }}</a>{% if me.lab %} ({{ me.lab }}){% endif %},
+      advised by Prof. <a href="{{ me.advisor_url }}">{{ me.advisor }}</a>
+    </p>
+    <p class="statement">{{ me.statement }}</p>
+    <ul class="contact">
+      <li><a class="js-email" href="#top" data-u="{{ me.email_user }}" data-d="{{ me.email_domain }}">{{ me.email_user }} [at] {{ me.email_domain }}</a></li>
+      <li><a href="{{ me.google_scholar }}">Google Scholar</a></li>
+      <li><a href="{{ me.github }}">GitHub</a></li>
+      {%- if me.cv %}
+      <li><a href="{{ me.cv }}">CV</a></li>
+      {%- endif %}
+      {%- if me.linkedin %}
+      <li><a href="{{ me.linkedin }}">LinkedIn</a></li>
+      {%- endif %}
+      {%- if me.twitter %}
+      <li><a href="{{ me.twitter }}">X</a></li>
+      {%- endif %}
+    </ul>
+  </div>
+  {%- if me.profile_pic %}
+  <img class="portrait" src="{{ me.profile_pic }}" alt="Portrait of {{ me.name }}">
+  {%- else %}
+  <div class="portrait portrait-mark">{% include agents.svg %}</div>
+  {%- endif %}
+</header>
 
-<!-- ========== About ========== -->
-<div class="docs-section" id="about">
-  <h4>About</h4>
-  <p>
-    I am a Ph.D. candidate in Artificial Intelligence at
-    <a href="https://gsai.kaist.ac.kr">KAIST AI</a>, advised by Prof.
-    <a href="https://scholar.google.com/citations?user=X_IAjb8AAAAJ&hl=en">Se-Young Yun</a>.
-    My research focuses on <b>large language model agents</b>, with a particular interest in
-    <b>social intelligence</b>, <b>multi-agent interaction</b>, and
-    <b>post-training methods</b> for making LLM agents more robust, reliable, and socially capable.
+<!-- ========== Research ========== -->
+<section class="section" id="research">
+  <h2>Research</h2>
+  <p class="lede">
+    I started with teams of reinforcement-learning agents and now work on LLM agents that interact with one another.
+    Across both, I am interested in how agents acquire social behaviors through interaction, and how training methods
+    such as reinforcement learning and verifiable rewards can improve their reasoning, alignment, and role-adaptive behavior.
   </p>
-  <p>
-    More broadly, I am interested in understanding how LLM agents acquire social behaviors through interaction,
-    and how training methods such as reinforcement learning and verifiable rewards can improve their reasoning,
-    alignment, and role-adaptive behavior.
+
+  <!-- Research map: one row per thread, one column per year. Built from _data. -->
+  <div class="map" style="--years: {{ year_count }}">
+    <div class="map-row map-head" aria-hidden="true">
+      <span></span>
+      {%- for y in (y0..y1) %}
+      <span class="map-year">{{ y }}</span>
+      {%- endfor %}
+    </div>
+    {%- for t in site.data.threads %}
+    <div class="map-row" data-thread="{{ t.id }}">
+      <div class="map-thread">
+        <h3>{{ t.name }}</h3>
+        <p>{{ t.summary }}</p>
+      </div>
+      {%- for y in (y0..y1) %}
+      <ul class="map-cell">
+        {%- for p in papers %}{% if p.year == y and p.thread == t.id %}
+        <li>
+          <a class="map-paper{% if p.lead == 'y' %} is-lead{% endif %}" href="#p-{{ p.id }}" title="{{ p.title }} ({{ p.venue }})">
+            <span class="dot" aria-hidden="true"></span><span class="map-label">{{ p.short }}</span><span class="map-y"> {{ p.year }}</span>
+          </a>
+        </li>
+        {%- endif %}{% endfor %}
+      </ul>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+  <p class="map-key">
+    <span class="key"><span class="dot is-filled" aria-hidden="true"></span>first or co-first author</span>
+    <span class="key"><span class="dot" aria-hidden="true"></span>co-author</span>
   </p>
-</div>
+</section>
 
-<!-- ========== PUBLICATIONS ========== -->
-<div class="docs-section" id="publications">
-  <h4>
-    Publications
-    <span style="font-size: 1.4rem; font-weight: normal; margin-left: 16px;">
-      <span class="marker">&dagger;</span> Corresponding author
-    </span>
-    <span style="font-size: 1.4rem; font-weight: normal; margin-left: 16px;">
-      <span class="marker">*</span> Equal contribution
-    </span>
-  </h4>
-
-  <ul class="tab-nav">
-    <li>
-      <div class="button active" data-ref="#papers-selected">Selected</div>
-    </li>
-    <li><div class="button" data-ref="#papers-all">All</div></li>
+<!-- ========== News ========== -->
+{%- assign news = site.data.news %}
+{%- if news and news.size > 0 %}
+<section class="section" id="news">
+  <h2>News</h2>
+  <ul class="news">
+    {%- for n in news limit: 5 %}
+    <li><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text }}</span></li>
+    {%- endfor %}
   </ul>
+  {%- if news.size > 5 %}
+  <details class="news-more">
+    <summary>Earlier</summary>
+    <ul class="news">
+      {%- for n in news offset: 5 %}
+      <li><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text }}</span></li>
+      {%- endfor %}
+    </ul>
+  </details>
+  {%- endif %}
+</section>
+{%- endif %}
 
-  <div class="tab-content">
-    <div class="tab-pane active" id="papers-selected">
-      {% assign selected_papers = site.data.publications.papers | where:
-      "selected", "y" %} {% for paper in selected_papers %}
-      <div class="paper">
-        <p class="title"><b>{{ paper.title }}</b></p>
-        <p>{{ paper.authors }}</p>
-        <p><i>{{ paper.venue }}</i></p>
-        {% if paper.venue2 %}
-        <p><i>{{ paper.venue2 }}</i></p>
-        {% endif %}
-        <div class="paper-buttons">
-          {% if paper.paper_pdf %}
-          <a class="button" href="{{ paper.paper_pdf }}" target="_blank">Paper</a>
-          {% endif %} {% if paper.arxiv %}
-          <a class="button" href="{{ paper.arxiv }}" target="_blank">Arxiv</a>
-          {% endif %} {% if paper.slides %}
-          <a class="button" href="{{ paper.slides }}" target="_blank">Slides</a>
-          {% endif %} {% if paper.website %}
-          <a class="button" href="{{ paper.website | prepend: site.baseurl }}" target="_blank">Website</a>
-          {% endif %} {% if paper.poster %}
-          <a class="button" href="{{ paper.poster }}" target="_blank">Poster</a>
-          {% endif %} {% if paper.video %}
-          <a class="button" href="{{ paper.video }}" target="_blank">Video</a>
-          {% endif %} {% if paper.code %}
-          <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-          {% endif %} {% if paper.data %}
-          <a class="button" href="{{ paper.data }}" target="_blank">Data</a>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-
-    <div class="tab-pane" id="papers-all">
-      {% for paper in site.data.publications.papers %}
-      <div class="paper">
-        <p class="title"><b>{{ paper.title }}</b></p>
-        <p>{{ paper.authors }}</p>
-        <p><i>{{ paper.venue }}</i></p>
-        {% if paper.venue2 %}
-        <p><i>{{ paper.venue2 }}</i></p>
-        {% endif %}
-        <div class="paper-buttons">
-          {% if paper.paper_pdf %}
-          <a class="button" href="{{ paper.paper_pdf }}" target="_blank">Paper</a>
-          {% endif %} {% if paper.arxiv %}
-          <a class="button" href="{{ paper.arxiv }}" target="_blank">Arxiv</a>
-          {% endif %} {% if paper.slides %}
-          <a class="button" href="{{ paper.slides }}" target="_blank">Slides</a>
-          {% endif %} {% if paper.website %}
-          <a class="button" href="{{ paper.website | prepend: site.baseurl }}" target="_blank">Website</a>
-          {% endif %} {% if paper.poster %}
-          <a class="button" href="{{ paper.poster }}" target="_blank">Poster</a>
-          {% endif %} {% if paper.video %}
-          <a class="button" href="{{ paper.video }}" target="_blank">Video</a>
-          {% endif %} {% if paper.code %}
-          <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-          {% endif %} {% if paper.data %}
-          <a class="button" href="{{ paper.data }}" target="_blank">Data</a>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
+<!-- ========== Publications ========== -->
+<section class="section" id="publications">
+  <div class="section-head">
+    <h2>Publications</h2>
+    <div class="toggle" role="group" aria-label="Which papers to show">
+      <button type="button" data-show-btn="selected" aria-pressed="true">Selected</button>
+      <button type="button" data-show-btn="all" aria-pressed="false">All</button>
     </div>
   </div>
+  <p class="legend">
+    <span class="marker">*</span> equal contribution
+    <span class="marker legend-gap">&dagger;</span> corresponding author
+  </p>
+
+  <div class="pubs" id="pubs" data-show="selected">
+    {%- for y in (y0..y1) reversed %}
+    {%- assign in_year = papers | where: "year", y %}
+    {%- if in_year.size > 0 %}
+    <div class="year-group">
+      <h3 class="year">{{ y }}</h3>
+      <ol class="pub-list">
+        {%- for p in in_year %}
+        <li class="pub" id="p-{{ p.id }}" data-thread="{{ p.thread }}"{% if p.selected == 'y' %} data-selected{% endif %}>
+          <span class="dot{% if p.lead == 'y' %} is-filled{% endif %}" aria-hidden="true"></span>
+          <h4 class="pub-title">
+            {%- if p.paper %}<a href="{{ p.paper }}">{{ p.title }}</a>
+            {%- elsif p.arxiv %}<a href="{{ p.arxiv }}">{{ p.title }}</a>
+            {%- else %}{{ p.title }}{% endif -%}
+          </h4>
+          <p class="pub-authors">{{ p.authors }}</p>
+          <p class="pub-meta">
+            <span class="venue">{{ p.venue }}</span>
+            {%- if p.venue_note %}<span class="venue-note">{{ p.venue_note }}</span>{% endif %}
+            {%- if p.paper %}<a href="{{ p.paper }}">Paper</a>{% endif %}
+            {%- if p.arxiv %}<a href="{{ p.arxiv }}">arXiv</a>{% endif %}
+            {%- if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}
+            {%- if p.website %}<a href="{{ p.website }}">Website</a>{% endif %}
+            {%- if p.slides %}<a href="{{ p.slides }}">Slides</a>{% endif %}
+            {%- if p.poster %}<a href="{{ p.poster }}">Poster</a>{% endif %}
+            {%- if p.video %}<a href="{{ p.video }}">Video</a>{% endif %}
+            {%- if p.data %}<a href="{{ p.data }}">Data</a>{% endif %}
+          </p>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>
+
+<!-- ========== Education and service ========== -->
+<div class="pair">
+  <section class="section" id="education">
+    <h2>Education</h2>
+    <dl class="rows">
+      <div class="row">
+        <dt>Ph.D. candidate in Artificial Intelligence</dt>
+        <dd>KAIST <span class="when">Mar. 2024 to present</span></dd>
+      </div>
+      <div class="row">
+        <dt>M.S. in Artificial Intelligence</dt>
+        <dd>KAIST <span class="when">Mar. 2021 to Feb. 2023</span></dd>
+      </div>
+      <!-- To add your bachelor's degree, copy a row:
+      <div class="row">
+        <dt>B.S. in ...</dt>
+        <dd>University <span class="when">Mar. 20XX to Feb. 20XX</span></dd>
+      </div>
+      -->
+    </dl>
+  </section>
+
+  <section class="section" id="service">
+    <h2>Academic service</h2>
+    <dl class="rows">
+      <div class="row">
+        <dt>Reviewer</dt>
+        <dd>ACL 2026, EACL 2026, COLM 2026, ICML 2025, NeurIPS Datasets and Benchmarks Track 2022</dd>
+      </div>
+    </dl>
+  </section>
 </div>
-
-<!-- ========== Education ========== -->
-<div class="docs-section" id="education">
-  <h4>Education</h4>
-
-  <div class="paper">
-    <p class="title">
-      <b>Korea Advanced Institute of Science and Technology (KAIST)
-        <b style="float: right">Mar. 2024 - Present</b>
-      </b>
-    </p>
-    <p>Ph.D. Candidate in Artificial Intelligence</p>
-  </div>
-
-  <div class="paper">
-    <p class="title">
-      <b>Korea Advanced Institute of Science and Technology (KAIST)
-        <b style="float: right">Mar. 2021 - Feb. 2023</b>
-      </b>
-    </p>
-    <p>M.S. in Artificial Intelligence</p>
-  </div>
-
-  <div class="paper">
-    <p class="title">
-      <b><!-- University Name -->
-        <b style="float: right"><!-- Period --></b>
-      </b>
-    </p>
-    <p><!-- B.S. in ... --></p>
-  </div>
-</div>
-
-
-<!-- ========== Academic Services ========== -->
-<div class="docs-section" id="services">
-  <h4>Academic Services</h4>
-  <div class="paper">
-    <p class="title"><b>Neurips Benchmark & Dataset Track 2022, ICML 2025, EACL 2026, ACL 2026, COLM 2026 Reviewer</b>, <!-- ACL, EMNLP, ICLR, NeurIPS, etc. --></p>
-  </div>
-</div>
-
-<!-- <!-- ========== Honors & Awards ========== -->
-

@@ -1,0 +1,14 @@
+# Research threads. Each paper in publications.yaml points at one of these ids.
+# The order here is the order of the rows in the research map.
+
+- id: social
+  name: "Social intelligence in LLM agents"
+  summary: "How LLM agents bargain, debate, and act on what they infer about others: negotiation, multi-agent debate, and theory of mind."
+
+- id: posttraining
+  name: "Post-training and alignment"
+  summary: "Shaping agent behavior after pre-training: reinforcement learning with verifiable rewards, preference alignment, and personalized reward modeling."
+
+- id: marl
+  name: "Multi-agent reinforcement learning"
+  summary: "Where I started: cooperative exploration, preference-based rewards, and data augmentation for teams of agents."

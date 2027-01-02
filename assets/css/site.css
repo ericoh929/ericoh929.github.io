@@ -1,0 +1,481 @@
+/*
+  Jihwan Oh, personal site.
+
+  Type     STIX Two Text (the typeface of scientific publishing) for the name,
+           the research statement and paper titles. Hanken Grotesk for the rest.
+  Color    Cool paper, deep navy ink, and three thread colors that mean the same
+           thing everywhere: indigo = social intelligence, teal = post-training,
+           plum = multi-agent RL. A filled dot = first or co-first author.
+  Layout   One left-aligned column. The research map is the only figure.
+*/
+
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../fonts/stix-two-text-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #121a2b;
+  --muted: #566075;
+  --rule: #d9dee7;
+  --link: #2743c7;
+  --social: #3b4fe0;
+  --posttraining: #0a8a76;
+  --marl: #ad3f86;
+  --flash: #fff3c4;
+
+  --serif: "STIX Two Text", "Noto Serif KR", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+
+  --wrap: 62rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --nav-h: 3.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f141d;
+    --surface: #161c28;
+    --ink: #e7ebf3;
+    --muted: #9aa5b8;
+    --rule: #2a3344;
+    --link: #a3b2ff;
+    --social: #8f9bff;
+    --posttraining: #4ccdb4;
+    --marl: #e58fc6;
+    --flash: #3a3413;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 1.25rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--link); text-decoration-color: currentColor; }
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 20;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus { top: 0.5rem; }
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: var(--nav-h);
+}
+.nav a { text-decoration: none; }
+.nav-name {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: clamp(0.9rem, 3vw, 1.75rem);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* ---------- Intro ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11.5rem;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem);
+}
+.intro h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.role {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+.statement {
+  margin-top: 1.75rem;
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.75rem;
+  font-size: 0.9875rem;
+}
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--rule);
+}
+/* No photo: three agents exchanging messages, in the thread colors. */
+.portrait-mark {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+.mark { display: block; width: 100%; height: 100%; }
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-block: clamp(2.25rem, 5vw, 3.25rem);
+  border-top: 1px solid var(--rule);
+}
+.section h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.lede {
+  margin-top: 0.875rem;
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+/* Dots: color says which thread, fill says whether I led the paper. */
+.dot {
+  --c: var(--muted);
+  display: inline-block;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--c);
+  border-radius: 50%;
+}
+.is-lead .dot, .dot.is-filled { background: var(--c); }
+[data-thread="social"] .dot { --c: var(--social); }
+[data-thread="posttraining"] .dot { --c: var(--posttraining); }
+[data-thread="marl"] .dot { --c: var(--marl); }
+
+/* ---------- Research map ---------- */
+
+.map {
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.map-row {
+  display: grid;
+  grid-template-columns: minmax(19rem, 2.4fr) repeat(var(--years), minmax(0, 1fr));
+}
+.map-row + .map-row { border-top: 1px solid var(--rule); }
+.map-head {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.map-year { padding: 0.5rem 0.75rem; border-left: 1px solid var(--rule); }
+.map-thread { padding: 1rem 1.25rem 1.125rem; }
+.map-thread h3 {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.map-thread p {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.map-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.05rem 0.5rem 1rem 0.75rem;
+  border-left: 1px solid var(--rule);
+}
+.map-paper {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.map-paper .dot { position: relative; top: 0.03rem; }
+.map-paper:hover .map-label { text-decoration: underline; }
+.map-y { display: none; color: var(--muted); font-weight: 400; }
+
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.key { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+/* ---------- News ---------- */
+
+.news { margin-top: 1.25rem; display: grid; gap: 0.6rem; }
+.news li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
+}
+.news-date {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.news-text { max-width: 44rem; }
+.news-text b { font-weight: 650; }
+.news-more { margin-top: 0.9rem; }
+.news-more summary {
+  width: fit-content;
+  margin-left: 4.5rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.news-more summary:hover { color: var(--ink); }
+.news-more .news { margin-top: 0.6rem; }
+
+/* ---------- Publications ---------- */
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.toggle {
+  display: none;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.js .toggle { display: inline-flex; }
+.toggle button {
+  padding: 0.3rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.legend {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.legend-gap { margin-left: 1rem; }
+.marker { font-family: var(--serif); }
+
+.pubs { margin-top: 1.75rem; }
+.year-group {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  padding-block: 1.5rem;
+}
+.year-group + .year-group { border-top: 1px solid var(--rule); }
+.year {
+  padding-top: 0.2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.pub-list { display: grid; gap: 1.5rem; }
+.pub {
+  position: relative;
+  padding-left: 1.5rem;
+  border-radius: 4px;
+}
+.pub > .dot { position: absolute; left: 0; top: 0.5rem; }
+.pub-title {
+  max-width: 44rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+.pub-title a { text-decoration: none; }
+.pub-title a:hover { text-decoration: underline; }
+.pub-authors {
+  margin-top: 0.3rem;
+  max-width: 44rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.pub-authors b { color: var(--ink); font-weight: 650; }
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+}
+.venue { font-weight: 650; }
+.venue-note { color: var(--muted); margin-left: -0.4rem; }
+.venue-note::before { content: "("; }
+.venue-note::after { content: ")"; }
+
+/* Selected / All. Without JavaScript every paper is shown. */
+.js .pubs[data-show="selected"] .pub:not([data-selected]),
+.js .pubs[data-show="selected"] .year-group:not(:has(.pub[data-selected])) { display: none; }
+
+/* Arriving from the research map */
+.pub:target { animation: flash 1.8s ease-out; }
+@keyframes flash {
+  0%, 35% { background: var(--flash); box-shadow: 0 0 0 0.5rem var(--flash); }
+  100% { background: transparent; box-shadow: 0 0 0 0.5rem transparent; }
+}
+
+/* ---------- Education and service ---------- */
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--rule);
+}
+.pair .section { border-top: 0; }
+.rows { margin-top: 1rem; display: grid; gap: 1rem; }
+.row dt { font-weight: 650; }
+.row dd { color: var(--muted); }
+.when { margin-left: 0.5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Footer ---------- */
+
+.footer { border-top: 1px solid var(--rule); }
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.5rem 2.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 52rem) {
+  /* The map turns into three short lists; the year moves next to each paper. */
+  .map-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; padding: 1rem 1.1rem 1.1rem; }
+  .map-row.map-head { display: none; }
+  .map-thread { flex: 1 0 100%; padding: 0 0 0.25rem; }
+  .map-cell { display: contents; }
+  .map-y { display: inline; }
+}
+
+@media (max-width: 40rem) {
+  body { font-size: 1rem; }
+  .nav-name { display: none; }
+  .nav-inner { justify-content: flex-start; }
+  .intro { grid-template-columns: 1fr; }
+  .portrait { order: -1; width: 7rem; }
+  .year-group { grid-template-columns: 1fr; row-gap: 0.75rem; }
+  .pub-title { font-size: 1.1875rem; }
+  .pair { grid-template-columns: 1fr; }
+  .news-more summary { margin-left: 0; }
+  .pair .section + .section { border-top: 1px solid var(--rule); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  .nav, .toggle, .skip { display: none; }
+  body { background: #fff; }
+  .js .pubs[data-show="selected"] .pub:not([data-selected]),
+  .js .pubs[data-show="selected"] .year-group { display: revert; }
+}

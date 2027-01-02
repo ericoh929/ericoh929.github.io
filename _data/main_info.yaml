@@ -1,7 +1,30 @@
 name: "Jihwan Oh"
-title: "Researcher, Ph.D. Student in KAIST AI"
-email: "ericoh92920 [AT] gmail.com"
-profile_pic: "/assets/jihwan.png"
-#bsky: "https://bsky.app/profile/msaveski.bsky.social"
+role: "Ph.D. candidate"
+affiliation: "KAIST AI"
+affiliation_url: "https://gsai.kaist.ac.kr"
+lab: "OSI Lab"
+advisor: "Se-Young Yun"
+advisor_url: "https://scholar.google.com/citations?user=X_IAjb8AAAAJ&hl=en"
+
+# The one sentence a visitor should remember. Shown large at the top of the page.
+statement: "I study how LLM agents reason, negotiate, and cooperate with one another, and how post-training can make them more robust, reliable, and socially capable."
+
+# Shown in search results and link previews.
+description: "Jihwan Oh is a Ph.D. candidate at KAIST AI working on LLM agents: social intelligence, multi-agent interaction, and post-training methods."
+
+# Kept split so the address is not in the page source as plain text.
+email_user: "ericoh92920"
+email_domain: "gmail.com"
+
+# Top-right image. Leave profile_pic commented out to show the agents graphic
+# (_includes/agents.svg). To use a photo instead, add the file and uncomment.
+# profile_pic: "assets/photo.jpg"
+
+# Image shown when the site is shared as a link.
+share_image: "assets/share.png"
+site_url: "https://ericoh929.github.io"
 github: "https://github.com/ericoh929"
 google_scholar: "https://scholar.google.com/citations?user=EqzucSIAAAAJ&hl=ko"
+# cv: "assets/cv.pdf"        # add the file, then uncomment to show a CV link
+# linkedin: ""
+# twitter: ""
