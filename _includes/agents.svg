@@ -1,0 +1,25 @@
+<svg class="mark" viewBox="0 0 200 250" role="img" aria-label="Three agents exchanging messages">
+  <g fill="none" stroke-width="5" stroke-linecap="round">
+    <line x1="68.5" y1="67.1" x2="77.7" y2="72.5" stroke="var(--social)"/>
+    <line x1="83.0" y1="75.6" x2="89.4" y2="79.3" stroke="var(--posttraining)"/>
+    <line x1="94.8" y1="82.4" x2="98.3" y2="84.4" stroke="var(--social)"/>
+    <line x1="103.7" y1="87.6" x2="107.2" y2="89.6" stroke="var(--posttraining)"/>
+    <line x1="112.6" y1="92.7" x2="119.0" y2="96.4" stroke="var(--social)"/>
+    <line x1="124.3" y1="99.5" x2="133.5" y2="104.9" stroke="var(--posttraining)"/>
+    <line x1="136.6" y1="135.3" x2="128.8" y2="142.3" stroke="var(--posttraining)"/>
+    <line x1="124.2" y1="146.4" x2="118.8" y2="151.2" stroke="var(--marl)"/>
+    <line x1="114.3" y1="155.3" x2="111.3" y2="158.0" stroke="var(--posttraining)"/>
+    <line x1="106.7" y1="162.0" x2="103.7" y2="164.7" stroke="var(--marl)"/>
+    <line x1="99.2" y1="168.8" x2="93.8" y2="173.6" stroke="var(--posttraining)"/>
+    <line x1="89.2" y1="177.7" x2="81.4" y2="184.7" stroke="var(--marl)"/>
+    <line x1="59.2" y1="176.2" x2="57.7" y2="162.5" stroke="var(--marl)"/>
+    <line x1="56.9" y1="154.6" x2="55.8" y2="145.1" stroke="var(--social)"/>
+    <line x1="55.0" y1="137.2" x2="54.4" y2="131.9" stroke="var(--marl)"/>
+    <line x1="53.6" y1="124.1" x2="53.0" y2="118.8" stroke="var(--social)"/>
+    <line x1="52.2" y1="110.9" x2="51.1" y2="101.4" stroke="var(--marl)"/>
+    <line x1="50.3" y1="93.5" x2="48.8" y2="79.8" stroke="var(--social)"/>
+  </g>
+  <circle cx="46" cy="54" r="17" fill="var(--social)"/>
+  <circle cx="156" cy="118" r="17" fill="var(--posttraining)"/>
+  <circle cx="62" cy="202" r="17" fill="var(--marl)"/>
+</svg>

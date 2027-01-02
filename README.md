@@ -1,36 +1,31 @@
-# Martin Saveski's Website
+# ericoh929.github.io
 
-## Updates guide
-Change one of the files in `_data`, unless you are changing the look of the website.
+Personal site of Jihwan Oh. Plain Jekyll, built by GitHub Pages on every push. No plugins, no external libraries.
 
-Test changes with:
+## Updating
+
+Almost everything is data. You rarely need to touch HTML.
+
+| To change | Edit |
+| --- | --- |
+| Name, role, the large statement, links, photo or graphic | `_data/main_info.yaml` |
+| Papers (and the dots in the research map) | `_data/publications.yaml` |
+| News items | `_data/news.yaml` |
+| Research threads and their one-line summaries | `_data/threads.yaml` |
+| Research intro paragraph, education, service | `index.html` |
+| Colors, type, spacing | `assets/css/site.css` (tokens are at the top) |
+
+### Adding a paper
+
+Copy an entry in `_data/publications.yaml` and fill it in. `year` and `thread` decide where its dot lands in the research map; `lead: "y"` fills the dot; `selected: "y"` puts it under "Selected". Empty link fields are hidden.
+
+### Adding a CV
+
+Put the PDF at `assets/cv.pdf` and uncomment the `cv:` line in `_data/main_info.yaml`.
+
+## Preview locally
+
 ```
+gem install jekyll
 jekyll serve
 ```
-
-Push to the ML web directory:
-```
-rm -rf public_html
-mkdir public_html
-```
-```
-./__deploy.sh
-```
-
-More info on the [Media Lab wiki](http://wiki.media.mit.edu/view/Necsys/WebPagePersonal).
-
-**Stanford links**
-- Use fetch!
-- [Basic WWW for Individual Users](https://uit.stanford.edu/service/web/centralhosting/howto_user)
-- [AFS File Transfer](https://uit.stanford.edu/service/afs/file-transfer/macintosh)
-
-
-## External Libraries
-- Framework: [Jekyll](http://jekyllrb.com/)
-- CSS
-  - [Skeleton](getskeleton.com)
-  - Tabs: [Skeleton Tabs](https://github.com/nathancahill/skeleton-tabs)
-  - Experience: [Timeline](https://codepen.io/NilsWe/pen/FemfK)
-  - Icons: [Font Awesome](http://fontawesome.io/)
-- JS
-  - [Jquery (3.1.1)](https://jquery.com/)

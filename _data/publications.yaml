@@ -1,96 +1,143 @@
+# One entry per paper, newest first.
+#
+#   id        short unique slug, used for the link target (#p-<id>)
+#   short     the name shown in the research map
+#   year      publication year (number)
+#   thread    one of the ids in threads.yaml: social | posttraining | marl
+#   lead      "y" if you are first or co-first author (filled dot in the map)
+#   selected  "y" to show under "Selected"
+#   links     leave empty to hide: paper, arxiv, code, website, slides, poster, video, data
+
 papers:
 
-  - title: "FedGD: Group-Debiased Federated Learning for Personalized Reward Modeling"
+  - id: fedgd
+    short: "FedGD"
+    title: "FedGD: Group-Debiased Federated Learning for Personalized Reward Modeling"
     authors: "Seongyoon Kim, Boryeong Cho, <b>Jihwan Oh</b>, Seokhyun Chung<span class='marker'>&dagger;</span>, Se-Young Yun<span class='marker'>&dagger;</span>"
     venue: "KDD 2027"
+    year: 2027
+    thread: posttraining
+    lead: "no"
     selected: "y"
-    paper_pdf:
+    paper:
     arxiv:
-    website:
     code:
-    
-  - title: "MERIT Feedback Elicits Better Bargaining in LLM Negotiators"
+
+  - id: merit
+    short: "MERIT"
+    title: "MERIT Feedback Elicits Better Bargaining in LLM Negotiators"
     authors: "<b>Jihwan Oh</b>, Murad Aghazada, Yooju Shin, Se-Young Yun<span class='marker'>&dagger;</span>, Taehyeon Kim<span class='marker'>&dagger;</span>"
     venue: "ACL 2026"
+    year: 2026
+    thread: social
+    lead: "y"
     selected: "y"
-    paper_pdf:
-    arxiv:
-    website:
+    paper: "https://aclanthology.org/2026.acl-long.1155/"
+    arxiv: "https://arxiv.org/abs/2602.10467"
+    code: "https://github.com/ericoh929/Agorabench"
+
+  - id: belief
+    short: "Belief entrenchment"
+    title: "From Belief Entrenchment to Robust Reasoning in LLM Agents"
+    authors: "<b>Jihwan Oh<span class='marker'>*</span></b>, Minchan Jeong<span class='marker'>*</span>, Jongwoo Ko<span class='marker'>&dagger;</span>, Se-Young Yun<span class='marker'>&dagger;</span>"
+    venue: "TACL 2026"
+    venue_note: "Presented at ACL 2026"
+    year: 2026
+    thread: social
+    lead: "y"
+    selected: "y"
+    paper: "https://aclanthology.org/2026.tacl-1.58/"
+    arxiv: "https://arxiv.org/abs/2503.16814"
     code:
 
-  - title: "PerMix-RLVR: Preserving Persona Expressivity under Verifiable-Reward Alignment"
+  - id: permix
+    short: "PerMix-RLVR"
+    title: "PerMix-RLVR: Preserving Persona Expressivity under Verifiable-Reward Alignment"
     authors: "<b>Jihwan Oh<span class='marker'>*</span></b>, Soowon Oh<span class='marker'>*</span>, Murad Aghazada, Minchan Jeong, MyeongSeok Kang, Sungnyun Kim<span class='marker'>&dagger;</span>, Se-Young Yun<span class='marker'>&dagger;</span>"
-    venue: "Preprint / AAAI 2026 DAI Workshop"
+    venue: "Preprint"
+    venue_note: "AAAI 2026 DAI Workshop"
+    year: 2026
+    thread: posttraining
+    lead: "y"
     selected: "no"
-    paper_pdf:
-    arxiv:
-    website:
+    paper:
+    arxiv: "https://arxiv.org/abs/2604.08986"
     code:
 
-  - title: "Bridging the Gap between Theory of Mind and Action in LLMs"
+  - id: toma
+    short: "ToMA"
+    title: "Bridging the Gap between Theory of Mind and Action in LLMs"
     authors: "Sehyeok Kang, <b>Jihwan Oh</b>, Se-Young Yun<span class='marker'>&dagger;</span>"
     venue: "ICLR 2026 AIWILD Workshop"
+    year: 2026
+    thread: social
+    lead: "no"
     selected: "no"
-    paper_pdf:
-    arxiv:
-    website:
+    paper:
+    arxiv: "https://arxiv.org/abs/2612.14374"
     code:
 
-  - title: "From Belief Entrenchment to Robust Reasoning in LLM Agents"
-    authors: "<b>Jihwan Oh<span class='marker'>*</span></b>, Minchan Jeong<span class='marker'>*</span>, Jongwoo Ko<span class='marker'>&dagger;</span>, Se-Young Yun<span class='marker'>&dagger;</span>"
-    venue: "TACL 2026 (Presented at ACL 2026)"
-    selected: "y"
-    paper_pdf:
-    arxiv:
-    website:
-    code:
-
-  - title: "Dual Preference Learning for Multi-Agent Reinforcement Learning"
+  - id: dpm
+    short: "Dual preference"
+    title: "Dual Preference Learning for Multi-Agent Reinforcement Learning"
     authors: "Sehyeok Kang, Minu Kim, <b>Jihwan Oh</b>, Se-Young Yun<span class='marker'>&dagger;</span>"
     venue: "IEEE Access 2025"
+    year: 2025
+    thread: marl
+    lead: "no"
     selected: "y"
-    paper_pdf:
+    paper: "https://doi.org/10.1109/ACCESS.2025.3645778"
     arxiv:
-    website:
     code:
 
-  - title: "Preference Alignment with Flow Matching"
+  - id: pfm
+    short: "PFM"
+    title: "Preference Alignment with Flow Matching"
     authors: "Minu Kim<span class='marker'>*</span>, Yongsik Lee<span class='marker'>*</span>, Sehyeok Kang, <b>Jihwan Oh</b>, Song Chong, Se-Young Yun<span class='marker'>&dagger;</span>"
-    venue: "Neurips 2024"
+    venue: "NeurIPS 2024"
+    year: 2024
+    thread: posttraining
+    lead: "no"
     selected: "y"
-    paper_pdf:
-    arxiv:
-    website:
-    code:
+    paper: "https://proceedings.neurips.cc/paper_files/paper/2024/hash/3df874367ce2c43891aab1ab23ae6959-Abstract.html"
+    arxiv: "https://arxiv.org/abs/2405.19806"
+    code: "https://github.com/jadehaus/preference-flow-matching"
 
-  - title: "Diffusion-based Episodes Augmentation for Offline Multi-Agent Reinforcement Learning"
+  - id: eaq
+    short: "EAQ"
+    title: "Diffusion-based Episodes Augmentation for Offline Multi-Agent Reinforcement Learning"
     authors: "<b>Jihwan Oh</b>, Sungnyun Kim, Gahee Kim, Sunghwan Kim, Se-Young Yun<span class='marker'>&dagger;</span>"
     venue: "ICML 2024 SPIGM Workshop"
+    year: 2024
+    thread: marl
+    lead: "y"
     selected: "no"
-    paper_pdf:
-    arxiv:
-    website:
+    paper:
+    arxiv: "https://arxiv.org/abs/2408.13092"
     code:
 
-
-  - title: "Toward Risk-based Optimistic Exploration for Cooperative Multi-Agent Reinforcement Learning"
+  - id: risk
+    short: "Risk-based exploration"
+    title: "Toward Risk-based Optimistic Exploration for Cooperative Multi-Agent Reinforcement Learning"
     authors: "<b>Jihwan Oh<span class='marker'>*</span></b>, Joonkee Kim<span class='marker'>*</span>, Minchan Jeong, Se-Young Yun<span class='marker'>&dagger;</span>"
     venue: "AAMAS 2023"
+    year: 2023
+    thread: marl
+    lead: "y"
     selected: "y"
-    paper_pdf:
-    arxiv:
-    website:
+    paper:
+    arxiv: "https://arxiv.org/abs/2303.01768"
     code:
 
-
-  - title: "The StarCraft Multi-Agent Exploration Challenges: Learning Multi-Stage Tasks and Environmental Factors without Precise Reward Functions"
+  - id: smac-exp
+    short: "SMAC-Exp"
+    title: "The StarCraft Multi-Agent Exploration Challenges: Learning Multi-Stage Tasks and Environmental Factors without Precise Reward Functions"
     authors: "Mingyu Kim<span class='marker'>*</span>, <b>Jihwan Oh<span class='marker'>*</span></b>, Yongsik Lee, Joonkee Kim, Seonghwan Kim, Song Chong, Se-Young Yun<span class='marker'>&dagger;</span>"
     venue: "IEEE Access 2023"
+    year: 2023
+    thread: marl
+    lead: "y"
     selected: "y"
-    paper_pdf:
-    arxiv:
-    website:
+    paper: "https://doi.org/10.1109/ACCESS.2023.3266652"
+    arxiv: "https://arxiv.org/abs/2207.02007"
     code:
-
-
-    

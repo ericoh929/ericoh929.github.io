@@ -1,0 +1,41 @@
+# News, newest first. The first five show; the rest fold under "Earlier".
+#
+#   date   "2026.09" (year.month) or just "2026"
+#   text   one sentence. HTML is fine: link a paper with <a href='#p-ID'>,
+#          where ID is the paper's id in publications.yaml.
+
+- date: "2026"
+  text: "<a href='#p-fedgd'>FedGD</a> was accepted to <b>KDD 2027</b>."
+
+- date: "2026"
+  text: "<a href='#p-merit'>MERIT</a> was accepted to <b>ACL 2026</b>."
+
+- date: "2026"
+  text: "<a href='#p-belief'>From Belief Entrenchment to Robust Reasoning in LLM Agents</a> was accepted to <b>TACL</b> and presented at <b>ACL 2026</b>."
+
+- date: "2026"
+  text: "<a href='#p-toma'>Bridging the Gap between Theory of Mind and Action in LLMs</a> was accepted to the <b>ICLR 2026 AIWILD Workshop</b>."
+
+- date: "2026"
+  text: "<a href='#p-permix'>PerMix-RLVR</a> was accepted to the <b>AAAI 2026 DAI Workshop</b>."
+
+- date: "2025"
+  text: "<a href='#p-dpm'>Dual Preference Learning</a> was accepted to <b>IEEE Access</b>."
+
+- date: "2024"
+  text: "<a href='#p-pfm'>Preference Alignment with Flow Matching</a> was accepted to <b>NeurIPS 2024</b>."
+
+- date: "2024"
+  text: "<a href='#p-eaq'>Diffusion-based Episodes Augmentation</a> was accepted to the <b>ICML 2024 SPIGM Workshop</b>."
+
+- date: "2024.03"
+  text: "I started my Ph.D. at KAIST AI, advised by Prof. Se-Young Yun."
+
+- date: "2023"
+  text: "<a href='#p-smac-exp'>The StarCraft Multi-Agent Exploration Challenges</a> was accepted to <b>IEEE Access</b>."
+
+- date: "2023.02"
+  text: "I completed my M.S. in Artificial Intelligence at KAIST."
+
+- date: "2023"
+  text: "<a href='#p-risk'>Risk-based optimistic exploration</a> was accepted to <b>AAMAS 2023</b>."
